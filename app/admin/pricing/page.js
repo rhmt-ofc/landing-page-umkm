@@ -31,8 +31,8 @@ export default async function PricingPage({ searchParams }) {
             <button type="button" className="admin-tab-btn" data-price-cat="ads-on">Ads On</button>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <label className="form-label" style={{ margin: 0, whiteSpace: 'nowrap' }}>Jumlah Kartu / Baris di Landing:</label>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+            <label className="form-label" style={{ margin: 0 }}>Jumlah Kartu / Baris di Landing:</label>
             <select name="pricing_columns" className="form-control" defaultValue={cols} style={{ width: 'auto', padding: '7px 14px' }}>
               <option value="4">4 Kartu per Baris (4 Kolom)</option>
               <option value="3">3 Kartu per Baris (3 Kolom)</option>

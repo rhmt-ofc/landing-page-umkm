@@ -30,7 +30,9 @@ body {
   color: var(--admin-text);
   line-height: 1.5;
   display: flex;
+  flex-direction: column;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 :focus-visible {
@@ -218,6 +220,7 @@ body {
 /* Main Content Area */
 .admin-main {
   margin-left: 300px;
+  width: calc(100% - 300px);
   flex-grow: 1;
   display: flex;
   flex-direction: column;
@@ -272,6 +275,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 22px;
   border-bottom: 1px solid rgba(34, 44, 62, 0.6);
   padding-bottom: 14px;
@@ -398,6 +403,10 @@ textarea.form-control {
 }
 
 @media (max-width: 900px) {
+  body {
+    flex-direction: column;
+  }
+
   .admin-mobile-bar {
     display: flex;
     align-items: center;
@@ -413,8 +422,8 @@ textarea.form-control {
   }
 
   .admin-mobile-toggle, .admin-mobile-logout {
-    width: 42px;
-    height: 42px;
+    width: 44px;
+    height: 44px;
     border-radius: 8px;
     background: #161C28;
     border: 1px solid var(--admin-border);
@@ -442,6 +451,8 @@ textarea.form-control {
 
   .admin-sidebar-close {
     display: flex;
+    width: 44px;
+    height: 44px;
   }
 
   .admin-backdrop {
@@ -460,6 +471,7 @@ textarea.form-control {
   .admin-main {
     margin-left: 0;
     width: 100%;
+    min-height: calc(100vh - 69px);
   }
 
   .admin-topbar {
@@ -477,6 +489,24 @@ textarea.form-control {
 
   .admin-body {
     padding: 20px 16px;
+  }
+
+  .admin-card {
+    padding: 18px;
+  }
+
+  .image-upload-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .admin-modal-overlay {
+    padding: 14px;
+  }
+
+  .admin-modal-body {
+    padding: 18px;
   }
 
   .admin-grid-4, .admin-grid-3 {
@@ -742,6 +772,7 @@ textarea.form-control {
   justify-content: center;
   min-height: 100vh;
   width: 100%;
+  padding: 20px;
   background: radial-gradient(circle at center, #161D2B 0%, #0B0E14 100%);
 }
 
@@ -753,6 +784,12 @@ textarea.form-control {
   border-radius: 16px;
   padding: 40px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+@media (max-width: 600px) {
+  .login-card {
+    padding: 28px 22px;
+  }
 }
 
 .login-logo {

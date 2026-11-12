@@ -29,7 +29,12 @@ export default async function Login({ searchParams }) {
             <label className="form-label"><i className="fa-solid fa-lock"></i> Password</label>
             <input type="password" name="password" className="form-control" placeholder="Masukkan password" autoComplete="off" required />
           </div>
-          <button type="submit" className="btn btn-primary" style={{ width: '100%' }}><i className="fa-solid fa-right-to-bracket"></i> Masuk ke Dashboard</button>
+          <button type="submit" className="btn btn-primary" style={{ width: '100%', marginTop: 10, padding: 12 }}><i className="fa-solid fa-arrow-right-to-bracket"></i> Masuk ke Dashboard</button>
+          <div style={{ textAlign: 'center', marginTop: 24 }}>
+            <a href="/" style={{ color: '#06B6D4', fontSize: '0.85rem', textDecoration: 'none' }}>
+              <i className="fa-solid fa-arrow-left"></i> Kembali ke Halaman Utama
+            </a>
+          </div>
         </form>
       </div>
     </div>
