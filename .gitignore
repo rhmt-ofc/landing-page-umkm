@@ -1,0 +1,5 @@
+data/*.db
+config/db_config.php
+uploads/*
+!uploads/.gitkeep
+.vercel
