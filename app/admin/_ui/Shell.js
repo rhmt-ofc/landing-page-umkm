@@ -4,7 +4,7 @@ import { img } from '../../../lib/admin-lib';
 
 const MENU = [
   ['Utama', [['', 'gauge', 'Dashboard'], ['settings', 'palette', 'Warna & Identitas']]],
-  ['Konten Landing Page', [['hero', 'star', 'Hero & Banner'], ['partners', 'handshake', 'Supplier & Partner'], ['why_us', 'thumbs-up', 'Kenapa Harus Di Kami'], ['services', 'laptop-code', 'Layanan Kami'], ['portfolio', 'layer-group', 'Portofolio'], ['showcase', 'display', 'Showcase Mockup'], ['features', 'bolt', 'Apa yang Didapatkan'], ['pricing', 'tags', 'Paket Harga'], ['workflow', 'diagram-project', 'Alur Kerja (Cara Kerja)'], ['faq', 'circle-question', 'Pertanyaan (FAQ)'], ['footer', 'shoe-prints', 'Banner CTA & Footer'], ['feature_directory', 'list-check', 'Direktori Fitur Lengkap']]],
+  ['Konten Landing Page', [['hero', 'star', 'Hero & Banner'], ['partners', 'handshake', 'Supplier & Partner'], ['why_us', 'thumbs-up', 'Kenapa Harus Di Kami'], ['services', 'laptop-code', 'Layanan Kami'], ['portfolio', 'layer-group', 'Portofolio'], ['showcase', 'display', 'Showcase Mockup'], ['features', 'bolt', 'Apa yang Didapatkan'], ['pricing', 'tags', 'Paket Harga'], ['workflow', 'diagram-project', 'Alur Kerja (Cara Kerja)'], ['reviews', 'comments', 'Ulasan Pelanggan'], ['faq', 'circle-question', 'Pertanyaan (FAQ)'], ['footer', 'shoe-prints', 'Banner CTA & Footer'], ['feature_directory', 'list-check', 'Direktori Fitur Lengkap']]],
 ];
 
 export default async function Shell({ active = '', title, sub, actions, sp = {}, children }) {

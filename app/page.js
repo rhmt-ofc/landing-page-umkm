@@ -16,7 +16,7 @@ export async function generateMetadata() {
 const all = (t) => q(`SELECT * FROM ${t} ORDER BY sort_order ASC, id ASC`);
 
 export default async function Page() {
-  const [s, hero0, slides0, partners, whyUs, services, portfolio, showcase, tabs, highlights, plans, steps, faqs, cards] =
+  const [s, hero0, slides0, partners, whyUs, services, portfolio, showcase, tabs, highlights, plans, steps, faqs, cards, reviews] =
     await Promise.all([
       getSettings(),
       one('SELECT * FROM hero_section WHERE id = 1'),
@@ -24,8 +24,13 @@ export default async function Page() {
       one('SELECT * FROM showcase WHERE id = 1'),
       all('showcase_tabs'), all('feature_highlights'), all('pricing_plans'), all('workflow_steps'), all('faqs'),
       q('SELECT * FROM service_cards ORDER BY service_id ASC, sort_order ASC, id ASC'),
+      q('SELECT * FROM reviews ORDER BY sort_order ASC, id DESC').catch(() => []),
     ]);
   const hero = hero0 || {};
+  const reviewsEnabled = (s.reviews_enabled ?? '1') === '1';
+  const avgRating = reviews.length
+    ? (reviews.reduce((acc, r) => acc + Math.min(5, Math.max(1, Number(r.rating) || 5)), 0) / reviews.length).toFixed(1)
+    : '5.0';
 
   let slides = slides0;
   if (!slides.length) {
@@ -448,6 +453,94 @@ ${navbar(s, true)}
     </div>
   </section>
 
+  ${reviewsEnabled ? `
+  <section class="reviews-section" id="ulasan">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">${esc(s.reviews_tag ?? 'ULASAN & TESTIMONI KLIEN')}</span>
+        <h2 class="section-title">${esc(s.reviews_title ?? 'Dipercaya oleh Puluhan Pemilik Toko Digital & Reseller')}</h2>
+        <p class="section-subtitle">${esc(s.reviews_subtitle ?? 'Pengalaman nyata dari para founder bisnis top up game, voucher digital, dan UMKM yang telah menggunakan layanan kami.')}</p>
+      </div>
+
+      <div class="reviews-summary-bar">
+        <div class="reviews-score-box">
+          <div class="reviews-score-number">${avgRating}</div>
+          <div class="reviews-score-meta">
+            <div class="reviews-stars-row" aria-label="Rating Rata-rata ${avgRating} dari 5">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <span class="reviews-count-text">Berdasarkan <strong>${reviews.length} Ulasan Klien Terverifikasi</strong></span>
+          </div>
+        </div>
+
+        <div class="reviews-controls-box">
+          <div class="filter-tabs reviews-filter-tabs" style="margin-bottom: 0;">
+            <button type="button" class="filter-btn review-filter-btn active" data-review-cat="all">Semua</button>
+            <button type="button" class="filter-btn review-filter-btn" data-review-cat="website">Website</button>
+            <button type="button" class="filter-btn review-filter-btn" data-review-cat="poster design">Poster Design</button>
+            <button type="button" class="filter-btn review-filter-btn" data-review-cat="character">Character</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="openReviewModalBtn">
+            <i class="fa-solid fa-pen-to-square"></i> Tulis Ulasan
+          </button>
+        </div>
+      </div>
+
+      <div class="reviews-grid" id="reviewsGrid">
+        ${reviews.map((rv) => {
+          const stars = Math.min(5, Math.max(1, Number(rv.rating) || 5));
+          const verified = Number(rv.is_verified ?? 1) === 1;
+          const catRaw = rv.category || 'Website';
+          const catLower = catRaw.toLowerCase();
+          const initials = String(rv.client_name || 'K')
+            .trim()
+            .split(/\\s+/)
+            .slice(0, 2)
+            .map((w) => (w[0] || '').toUpperCase())
+            .join('');
+          const starIcons = Array.from({ length: 5 })
+            .map((_, idx) => `<i class="fa-${idx < stars ? 'solid' : 'regular'} fa-star"></i>`)
+            .join('');
+          const avatarHtml = !empty(rv.avatar_image)
+            ? `<img src="${esc(asset(rv.avatar_image))}" alt="${esc(rv.client_name)}" class="review-avatar-img">`
+            : `<div class="review-avatar-initial" aria-hidden="true">${esc(initials)}</div>`;
+
+          return `
+          <article class="review-card" data-review-category="${esc(catLower)}">
+            <div class="review-card-top">
+              <div class="review-card-stars" aria-label="${stars} Bintang">
+                ${starIcons}
+              </div>
+              <span class="review-cat-badge">${esc(catRaw)}</span>
+            </div>
+
+            <blockquote class="review-card-comment">
+              &ldquo;${nl2br(esc(rv.comment))}&rdquo;
+            </blockquote>
+
+            <div class="review-card-footer">
+              <div class="review-author-wrap">
+                ${avatarHtml}
+                <div class="review-author-info">
+                  <h4 class="review-author-name">${esc(rv.client_name)}</h4>
+                  <span class="review-author-store">${esc(rv.store_name || 'Klien UMKM Digital')}</span>
+                </div>
+              </div>
+              ${verified ? `
+              <span class="review-verified-badge" title="Klien Terverifikasi">
+                <i class="fa-solid fa-circle-check"></i> Terverifikasi
+              </span>` : ''}
+            </div>
+          </article>`;
+        }).join('')}
+      </div>
+    </div>
+  </section>` : ''}
+
   <section class="faq-section" id="faq">
     <div class="container">
       <div class="section-header">
@@ -571,6 +664,69 @@ ${navbar(s, true)}
           </a>
           <button type="button" class="btn btn-outline" id="portModalCancel">Tutup</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="portfolio-modal-overlay" id="reviewModalOverlay" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="portfolio-modal review-submit-modal">
+      <button type="button" class="portfolio-modal-close" id="reviewModalClose" aria-label="Tutup Form Ulasan">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <div class="portfolio-modal-body">
+        <span class="section-tag" style="margin-bottom: 8px; display: inline-block;">FORM TESTIMONI KLIEN</span>
+        <h3 class="portfolio-modal-title" id="reviewModalTitle" style="font-size: 1.4rem; margin-bottom: 6px;">Bagikan Pengalaman Anda</h3>
+        <p class="portfolio-modal-desc" style="margin-bottom: 20px;">Ulasan Anda membantu calon pemilik toko digital lainnya mengenal kualitas layanan kami.</p>
+
+        <form id="publicReviewForm" class="review-public-form">
+          <div class="review-form-grid">
+            <div class="review-field">
+              <label for="rvClientName">Nama Anda *</label>
+              <input type="text" id="rvClientName" name="client_name" required placeholder="Contoh: Budi Santoso" />
+            </div>
+            <div class="review-field">
+              <label for="rvStoreName">Nama Toko / Usaha *</label>
+              <input type="text" id="rvStoreName" name="store_name" required placeholder="Contoh: Owner BudiGames Store" />
+            </div>
+          </div>
+
+          <div class="review-form-grid">
+            <div class="review-field">
+              <label for="rvCategory">Kategori Layanan</label>
+              <select id="rvCategory" name="category">
+                <option value="Website">Website Top Up / Toko Digital</option>
+                <option value="Poster Design">Poster Design &amp; Branding</option>
+                <option value="Character">Character &amp; Maskot 3D</option>
+              </select>
+            </div>
+            <div class="review-field">
+              <label>Rating Kepuasan</label>
+              <input type="hidden" id="rvRatingInput" name="rating" value="5" />
+              <div class="review-star-picker" id="reviewStarPicker">
+                <button type="button" class="star-pick-btn active" data-star="1" aria-label="1 Bintang"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="star-pick-btn active" data-star="2" aria-label="2 Bintang"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="star-pick-btn active" data-star="3" aria-label="3 Bintang"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="star-pick-btn active" data-star="4" aria-label="4 Bintang"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="star-pick-btn active" data-star="5" aria-label="5 Bintang"><i class="fa-solid fa-star"></i></button>
+                <span class="star-pick-label" id="starPickLabel">5/5 Sangat Puas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="review-field" style="margin-top: 14px;">
+            <label for="rvComment">Ceritakan Pengalaman Anda *</label>
+            <textarea id="rvComment" name="comment" rows="4" required placeholder="Tuliskan kesan Anda mengenai kecepatan website, pelayanan, atau hasil desain..."></textarea>
+          </div>
+
+          <div id="reviewFormFeedback" class="review-form-feedback" style="display: none;"></div>
+
+          <div class="portfolio-modal-actions" style="margin-top: 18px; justify-content: flex-end;">
+            <button type="button" class="btn btn-outline" id="reviewModalCancel">Batal</button>
+            <button type="submit" class="btn btn-primary" id="reviewSubmitBtn">
+              <i class="fa-solid fa-paper-plane"></i> Kirim Ulasan
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>`;

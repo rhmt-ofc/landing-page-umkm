@@ -8,7 +8,7 @@ export const metadata = { title: 'Dashboard Overview' };
 const STATS = [
   ['Paket Layanan', 'plans', 'Paket', 'tags', 'rgba(37, 99, 235, 0.15)', '#38BDF8', '/admin/pricing', 'Kelola Harga'],
   ['Item Portofolio', 'portfolio', 'Proyek', 'layer-group', 'rgba(16, 185, 129, 0.15)', '#34D399', '/admin/portfolio', 'Kelola Portofolio'],
-  ['Supplier & Partner', 'partners', 'Brand', 'handshake', 'rgba(245, 158, 11, 0.15)', '#FBBF24', '/admin/partners', 'Kelola Partner'],
+  ['Ulasan Pelanggan', 'reviews', 'Ulasan', 'comments', 'rgba(245, 158, 11, 0.15)', '#FBBF24', '/admin/reviews', 'Kelola Ulasan'],
   ['Pertanyaan (FAQ)', 'faqs', 'Tanya Jawab', 'circle-question', 'rgba(139, 92, 246, 0.15)', '#A78BFA', '/admin/faq', 'Kelola FAQ'],
 ];
 
@@ -17,18 +17,19 @@ const SHORTCUTS = [
   ['/admin/hero', 'star', 'Hero Banner & Mockup', 'Edit judul utama "Your Business, Our Expertise", tombol CTA WhatsApp, dan upload gambar mockup laptop/HP.'],
   ['/admin/pricing', 'tags', 'Paket Harga & Promo', 'Atur harga paket Silver, Gold, Platinum, VIP, diskon coret, badge popular, dan rincian fitur tiap paket.'],
   ['/admin/portfolio', 'layer-group', 'Galeri Portofolio', 'Upload screenshot website klien (Lukifays, Vouchershop, dll), kategori filter, dan tautan demo langsung.'],
-  ['/admin/showcase', 'display', 'Showcase Admin Mockup', 'Ganti teks banner tengah "Website yang dirancang sesuai kebutuhan..." dan 3 angka statistik KPI.'],
+  ['/admin/reviews', 'comments', 'Ulasan & Testimoni Klien', 'Kelola ulasan bintang 5 pelanggan, nama toko klien, foto profil, badge terverifikasi, dan filter kategori.'],
   ['/admin/feature_directory', 'list-check', 'Direktori Fitur Lengkap', 'Kelola direktori fitur komprehensif berdasarkan kategori: Transaksi, Pembayaran, Reseller, Laporan, dll.'],
 ];
 
 export default async function Dashboard({ searchParams }) {
-  const [p, po, pl, fq] = await Promise.all([
+  const [p, po, pl, fq, rv] = await Promise.all([
     q('SELECT COUNT(*)::int c FROM partners'),
     q('SELECT COUNT(*)::int c FROM portfolio'),
     q('SELECT COUNT(*)::int c FROM pricing_plans'),
     q('SELECT COUNT(*)::int c FROM faqs'),
+    q('SELECT COUNT(*)::int c FROM reviews').catch(() => [{ c: 0 }]),
   ]);
-  const counts = { partners: p[0]?.c || 0, portfolio: po[0]?.c || 0, plans: pl[0]?.c || 0, faqs: fq[0]?.c || 0 };
+  const counts = { partners: p[0]?.c || 0, portfolio: po[0]?.c || 0, plans: pl[0]?.c || 0, faqs: fq[0]?.c || 0, reviews: rv[0]?.c || 0 };
 
   return (
     <Shell

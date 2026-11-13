@@ -365,3 +365,114 @@ document.querySelectorAll('.faq-question').forEach(btn => {
     }
   });
 });
+
+// 10. Reviews Category Filter + Public Review Submission Modal
+const reviewFilterBtns = document.querySelectorAll('.review-filter-btn');
+const reviewCards = document.querySelectorAll('.review-card');
+
+reviewFilterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    reviewFilterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const cat = (btn.getAttribute('data-review-cat') || 'all').toLowerCase();
+    reviewCards.forEach(card => {
+      const cardCat = (card.getAttribute('data-review-category') || '').toLowerCase();
+      card.style.display = (cat === 'all' || cardCat === cat) ? 'flex' : 'none';
+    });
+  });
+});
+
+const reviewModalOverlay = document.getElementById('reviewModalOverlay');
+const openReviewModalBtn = document.getElementById('openReviewModalBtn');
+const reviewModalClose = document.getElementById('reviewModalClose');
+const reviewModalCancel = document.getElementById('reviewModalCancel');
+const publicReviewForm = document.getElementById('publicReviewForm');
+const starPickBtns = document.querySelectorAll('.star-pick-btn');
+const rvRatingInput = document.getElementById('rvRatingInput');
+const starPickLabel = document.getElementById('starPickLabel');
+const reviewFormFeedback = document.getElementById('reviewFormFeedback');
+
+const starLabels = {
+  1: '1/5 Kurang Puas',
+  2: '2/5 Cukup',
+  3: '3/5 Baik',
+  4: '4/5 Puas',
+  5: '5/5 Sangat Puas',
+};
+
+function closeReviewModal() {
+  if (reviewModalOverlay) reviewModalOverlay.classList.remove('open');
+}
+
+if (openReviewModalBtn && reviewModalOverlay) {
+  openReviewModalBtn.addEventListener('click', () => {
+    reviewModalOverlay.classList.add('open');
+  });
+}
+if (reviewModalClose) reviewModalClose.addEventListener('click', closeReviewModal);
+if (reviewModalCancel) reviewModalCancel.addEventListener('click', closeReviewModal);
+if (reviewModalOverlay) {
+  reviewModalOverlay.addEventListener('click', (e) => {
+    if (e.target === reviewModalOverlay) closeReviewModal();
+  });
+}
+
+starPickBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = parseInt(btn.getAttribute('data-star'), 10) || 5;
+    if (rvRatingInput) rvRatingInput.value = String(val);
+    if (starPickLabel) starPickLabel.textContent = starLabels[val] || '5/5 Sangat Puas';
+    starPickBtns.forEach(b => {
+      const bVal = parseInt(b.getAttribute('data-star'), 10) || 0;
+      b.classList.toggle('active', bVal <= val);
+    });
+  });
+});
+
+if (publicReviewForm) {
+  publicReviewForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = document.getElementById('reviewSubmitBtn');
+    if (submitBtn) submitBtn.disabled = true;
+    if (reviewFormFeedback) {
+      reviewFormFeedback.style.display = 'none';
+      reviewFormFeedback.className = 'review-form-feedback';
+    }
+
+    const payload = {
+      client_name: document.getElementById('rvClientName')?.value || '',
+      store_name: document.getElementById('rvStoreName')?.value || '',
+      category: document.getElementById('rvCategory')?.value || 'Website',
+      rating: parseInt(rvRatingInput?.value || '5', 10),
+      comment: document.getElementById('rvComment')?.value || '',
+    };
+
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        if (reviewFormFeedback) {
+          reviewFormFeedback.textContent = data.message || 'Ulasan berhasil dikirim!';
+          reviewFormFeedback.classList.add('ok');
+          reviewFormFeedback.style.display = 'block';
+        }
+        setTimeout(() => {
+          window.location.reload();
+        }, 900);
+      } else {
+        throw new Error(data.error || 'Gagal mengirim ulasan.');
+      }
+    } catch (err) {
+      if (reviewFormFeedback) {
+        reviewFormFeedback.textContent = err.message || 'Gagal mengirim ulasan.';
+        reviewFormFeedback.classList.add('err');
+        reviewFormFeedback.style.display = 'block';
+      }
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  });
+}

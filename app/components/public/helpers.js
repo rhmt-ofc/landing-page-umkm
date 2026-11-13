@@ -76,7 +76,7 @@ export const navbar = (s, home) => {
         <li><a href="${h}#portofolio" class="nav-link">Portofolio</a></li>
         ${fit}
         <li><a href="${h}#harga" class="nav-link">Paket Harga</a></li>
-        <li><a href="${h}#cara-kerja" class="nav-link">Tahapan Kerja</a></li>
+        <li><a href="${h}#ulasan" class="nav-link">Ulasan</a></li>
         <li><a href="${h}#faq" class="nav-link">FAQ</a></li>
       </ul>
 
