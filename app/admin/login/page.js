@@ -5,7 +5,11 @@ import { img } from '../../../lib/admin-lib';
 import { loginAction } from '../../../lib/admin-actions';
 
 export const metadata = { title: 'Login Administrator' };
-const ERRS = { empty: 'Harap isi username dan password!', bad: 'Username atau Password salah!' };
+const ERRS = {
+  empty: 'Harap isi username dan password!',
+  bad: 'Username atau Password salah!',
+  rate: 'Terlalu banyak percobaan login gagal! Akun dikunci sementara selama 15 menit demi keamanan.',
+};
 
 export default async function Login({ searchParams }) {
   if (await getAdmin()) redirect('/admin');
