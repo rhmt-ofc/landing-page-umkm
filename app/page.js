@@ -589,7 +589,9 @@ ${navbar(s, true)}
         <div class="footer-brand">
           <div class="brand-logo" style="margin-bottom: 14px;">
             <img src="${esc(asset(s.site_logo ?? 'assets/images/logo.svg'))}" alt="Logo">
-            <span class="brand-name" style="font-size: 1.15rem; font-weight: 800; color: #FFFFFF;">${esc(s.site_title ?? 'UMKM Digital')}</span>
+            ${(s.footer_show_brand_title ?? '1') !== '0' && !empty(s.footer_brand_title ?? 'UMKM Digital')
+              ? `<span class="brand-name" style="font-size: 1.15rem; font-weight: 800; color: #FFFFFF;">${esc(s.footer_brand_title ?? 'UMKM Digital')}</span>`
+              : ''}
           </div>
           <p>${esc(s.footer_bio ?? s.footer_text ?? 'Penyedia solusi pembuatan website digital, topup game otomatis, desain poster, dan maskot visual dengan standar teknologi modern.')}</p>
           <div class="footer-socials">
@@ -606,18 +608,19 @@ ${navbar(s, true)}
         </div>
 
         <div class="footer-col">
-          <h4>Navigasi</h4>
+          <h4>${esc(s.footer_col2_title ?? 'Navigasi')}</h4>
           <ul class="footer-links">
             <li><a href="#hero">Beranda</a></li>
             <li><a href="#keunggulan">Kenapa Di Kami</a></li>
             <li><a href="#layanan">Layanan</a></li>
             <li><a href="#portofolio">Portofolio</a></li>
             <li><a href="#harga">Paket Harga</a></li>
+            <li><a href="#ulasan">Ulasan Klien</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h4>Fitur Unggulan</h4>
+          <h4>${esc(s.footer_col3_title ?? 'Fitur Unggulan')}</h4>
           <ul class="footer-links">
             <li><a href="/fitur">Katalog Fitur Lengkap</a></li>
             <li><a href="#cara-kerja">Alur Transaksi</a></li>
@@ -627,7 +630,7 @@ ${navbar(s, true)}
         </div>
 
         <div class="footer-col">
-          <h4>Kontak &amp; Bantuan</h4>
+          <h4>${esc(s.footer_col4_title ?? 'Kontak & Bantuan')}</h4>
           <p style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.6; margin-bottom: 14px;">
             ${esc(s.footer_col4_desc ?? 'Hubungi tim support teknis kami untuk tanya jawab atau demo platform live:')}
           </p>

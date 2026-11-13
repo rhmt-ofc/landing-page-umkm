@@ -229,11 +229,16 @@
 }
 
 [data-theme="light"] .service-tab-btn.active,
+[data-theme="light"] .service-tab-btn.active .service-tab-title,
 [data-theme="light"] .dir-tab-btn.active,
 [data-theme="light"] .filter-btn.active {
   background: var(--primary-color) !important;
   border-color: var(--primary-color) !important;
   color: #FFFFFF !important;
+}
+
+[data-theme="light"] .footer-brand .brand-name {
+  color: #0F172A !important;
 }
 
 /* Hero Showcase Mockups in Bright Light Mode */

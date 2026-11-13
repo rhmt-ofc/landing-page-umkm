@@ -37,12 +37,34 @@ export default async function FooterPage({ searchParams }) {
           </Row>
         </Card>
 
-        <Card icon="shoe-prints" title="Konten 4-Kolom Footer" sub="Atur teks bio bisnis pada kolom 1 serta tautan sosial media.">
-          <F l="Deskripsi / Bio Brand (Kolom 1)" n="footer_bio" rows={3} v={s.footer_bio ?? 'Penyedia solusi pembuatan website digital, topup game otomatis, desain poster, dan maskot visual dengan standar teknologi modern.'} />
+        <Card icon="shoe-prints" title="Identitas Brand & Sosial Media Footer (Kolom 1)" sub="Atur judul di sebelah logo footer, deskripsi bio bisnis pada kolom 1, serta tautan sosial media.">
+          <Row>
+            <F
+              l="Judul / Nama Brand di Sebelah Logo Footer"
+              n="footer_brand_title"
+              v={s.footer_brand_title ?? 'UMKM Digital'}
+              ph="Contoh: UMKM Digital"
+            />
+            <F
+              l="Tampilan Teks di Sebelah Logo Footer"
+              n="footer_show_brand_title"
+              v={s.footer_show_brand_title ?? '1'}
+              opts={[
+                ['1', 'Tampilkan Logo + Teks Judul Brand'],
+                ['0', 'Hanya Tampilkan Gambar Logo Saja'],
+              ]}
+            />
+          </Row>
+          <F l="Deskripsi / Bio Brand (Kolom 1)" n="footer_bio" rows={3} v={s.footer_bio ?? s.footer_text ?? 'Penyedia solusi pembuatan website digital, topup game otomatis, desain poster, dan maskot visual dengan standar teknologi modern.'} />
           <Row>
             <F l=" Link WhatsApp Footer" n="footer_wa_link" v={s.footer_wa_link ?? waFallback}><i className="fa-brands fa-whatsapp" style={{ color: '#25D366' }}></i></F>
             <F l=" Link Instagram Footer" n="footer_instagram_link" v={s.footer_instagram_link ?? s.instagram_url ?? 'https://instagram.com'}><i className="fa-brands fa-instagram" style={{ color: '#E1306C' }}></i></F>
-            <F l=" Link Telegram Footer" n="footer_telegram_link" v={s.footer_telegram_link ?? 'https://t.me'}><i className="fa-brands fa-telegram" style={{ color: '#229ED9' }}></i></F>
+            <F l=" Link Telegram Footer" n="footer_telegram_link" v={s.footer_telegram_link ?? s.contact_telegram ?? 'https://t.me'}><i className="fa-brands fa-telegram" style={{ color: '#229ED9' }}></i></F>
+          </Row>
+          <Row>
+            <F l="Judul Kolom 2 (Navigasi)" n="footer_col2_title" v={s.footer_col2_title ?? 'Navigasi'} />
+            <F l="Judul Kolom 3 (Fitur Unggulan)" n="footer_col3_title" v={s.footer_col3_title ?? 'Fitur Unggulan'} />
+            <F l="Judul Kolom 4 (Kontak & Bantuan)" n="footer_col4_title" v={s.footer_col4_title ?? 'Kontak & Bantuan'} />
           </Row>
         </Card>
 
