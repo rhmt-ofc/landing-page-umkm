@@ -2468,8 +2468,9 @@ img, svg {
 
 .reviews-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
+  width: 100%;
 }
 
 .review-card {
@@ -2481,6 +2482,8 @@ img, svg {
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
+  min-width: 0;
+  max-width: 100%;
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   box-shadow: 0 10px 28px -10px rgba(0, 0, 0, 0.45);
 }
@@ -2753,13 +2756,14 @@ img, svg {
 
 @media (max-width: 1024px) {
   .reviews-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 768px) {
   .reviews-section {
     padding: 48px 0;
+    overflow-x: hidden;
   }
   .reviews-summary-bar {
     flex-direction: column;
@@ -2775,7 +2779,8 @@ img, svg {
     justify-content: center;
   }
   .reviews-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 100%;
+    width: 100%;
   }
   .review-form-grid {
     grid-template-columns: 1fr;
