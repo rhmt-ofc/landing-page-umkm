@@ -462,36 +462,8 @@ ${navbar(s, true)}
         <p class="section-subtitle">${esc(s.reviews_subtitle ?? 'Pengalaman nyata dari para founder bisnis top up game, voucher digital, dan UMKM yang telah menggunakan layanan kami.')}</p>
       </div>
 
-      <div class="reviews-summary-bar">
-        <div class="reviews-score-box">
-          <div class="reviews-score-number">${avgRating}</div>
-          <div class="reviews-score-meta">
-            <div class="reviews-stars-row" aria-label="Rating Rata-rata ${avgRating} dari 5">
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-              <i class="fa-solid fa-star"></i>
-            </div>
-            <span class="reviews-count-text">Berdasarkan <strong>${reviews.length} Ulasan Klien Terverifikasi</strong></span>
-          </div>
-        </div>
-
-        <div class="reviews-controls-box">
-          <div class="filter-tabs reviews-filter-tabs" style="margin-bottom: 0;">
-            <button type="button" class="filter-btn review-filter-btn active" data-review-cat="all">Semua</button>
-            <button type="button" class="filter-btn review-filter-btn" data-review-cat="website">Website</button>
-            <button type="button" class="filter-btn review-filter-btn" data-review-cat="poster design">Poster Design</button>
-            <button type="button" class="filter-btn review-filter-btn" data-review-cat="character">Character</button>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" id="openReviewModalBtn">
-            <i class="fa-solid fa-pen-to-square"></i> Tulis Ulasan
-          </button>
-        </div>
-      </div>
-
       <div class="reviews-grid" id="reviewsGrid">
-        ${reviews.map((rv) => {
+        ${reviews.slice(0, 9).map((rv) => {
           const stars = Math.min(5, Math.max(1, Number(rv.rating) || 5));
           const verified = Number(rv.is_verified ?? 1) === 1;
           const catRaw = rv.category || 'Website';
@@ -538,6 +510,13 @@ ${navbar(s, true)}
           </article>`;
         }).join('')}
       </div>
+
+      ${reviews.length > 9 ? `
+      <div style="text-align: center; margin-top: 36px;" id="reviewsSeeMoreWrap">
+        <a href="/testimoni" class="btn btn-outline">
+          Lihat Testimoni Lainnya <i class="fa-solid fa-arrow-right" style="margin-left: 6px;" aria-hidden="true"></i>
+        </a>
+      </div>` : ''}
     </div>
   </section>` : ''}
 
